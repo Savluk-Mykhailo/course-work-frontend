@@ -5,6 +5,7 @@ import type { Role } from './types';
 import { AdminLayout, ClientLayout } from './components/Layout';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Dashboard from './pages/admin/Dashboard';
 
 function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
   const { user, ready } = useAuth();
@@ -36,7 +37,8 @@ export default function App() {
           </RequireRole>
         }
       >
-        <Route index element={<div />} />
+        <Route index element={<Dashboard />} />
+        {/* ADMIN_ROUTES */}
       </Route>
       <Route
         path="/me"
@@ -47,6 +49,7 @@ export default function App() {
         }
       >
         <Route index element={<div />} />
+        {/* CLIENT_ROUTES */}
       </Route>
       <Route path="*" element={<Home />} />
     </Routes>
