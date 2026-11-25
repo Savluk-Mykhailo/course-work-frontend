@@ -14,6 +14,8 @@ import TrainerDetail from './pages/admin/TrainerDetail';
 import Schedule from './pages/admin/Schedule';
 import Plans from './pages/admin/Plans';
 import Halls from './pages/admin/Halls';
+import Notifications from './pages/admin/Notifications';
+import SettingsPage from './pages/admin/Settings';
 
 function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
   const { user, ready } = useAuth();
@@ -54,6 +56,8 @@ export default function App() {
         <Route path="schedule" element={<Schedule />} />
         <Route path="plans" element={<Plans />} />
         <Route path="halls" element={<Halls />} />
+        <Route path="notifications" element={<Notifications />} />
+        <Route path="settings" element={<SettingsPage />} />
         {/* ADMIN_ROUTES */}
       </Route>
       <Route
