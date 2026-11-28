@@ -5,6 +5,7 @@ import type { Role } from './types';
 import { AdminLayout, ClientLayout } from './components/Layout';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import MyMembership from './pages/client/MyMembership';
 import Dashboard from './pages/admin/Dashboard';
 import Clients from './pages/admin/Clients';
 import ClientDetail from './pages/admin/ClientDetail';
@@ -17,6 +18,10 @@ import Halls from './pages/admin/Halls';
 import Notifications from './pages/admin/Notifications';
 import SettingsPage from './pages/admin/Settings';
 import Reports from './pages/admin/Reports';
+import ClientSchedule from './pages/client/ClientSchedule';
+import MyBookings from './pages/client/MyBookings';
+import MyVisits from './pages/client/MyVisits';
+import MyNotifications from './pages/client/MyNotifications';
 
 function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
   const { user, ready } = useAuth();
@@ -70,7 +75,11 @@ export default function App() {
           </RequireRole>
         }
       >
-        <Route index element={<div />} />
+        <Route index element={<MyMembership />} />
+        <Route path="schedule" element={<ClientSchedule />} />
+        <Route path="bookings" element={<MyBookings />} />
+        <Route path="visits" element={<MyVisits />} />
+        <Route path="notifications" element={<MyNotifications />} />
         {/* CLIENT_ROUTES */}
       </Route>
       <Route path="*" element={<Home />} />
