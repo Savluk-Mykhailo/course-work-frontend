@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Session } from '../types';
-import { addDays, fmtTime, MONTHS, parseDate, sameDay, startOfWeek, toISODate, WEEKDAYS } from '../lib/format';
+import { addDays, fmtTime, MONTHS, sameDay, startOfWeek, toISODate, WEEKDAYS } from '../lib/format';
 
 export function useWeek() {
   const [start, setStart] = useState(() => startOfWeek(new Date()));
@@ -119,6 +119,3 @@ export function WeekGrid({
   );
 }
 
-export function isFuture(iso: string): boolean {
-  return parseDate(iso).getTime() > Date.now();
-}

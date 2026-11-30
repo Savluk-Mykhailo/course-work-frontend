@@ -65,7 +65,6 @@ export default function App() {
         <Route path="notifications" element={<Notifications />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="reports" element={<Reports />} />
-        {/* ADMIN_ROUTES */}
       </Route>
       <Route
         path="/me"
@@ -80,7 +79,6 @@ export default function App() {
         <Route path="bookings" element={<MyBookings />} />
         <Route path="visits" element={<MyVisits />} />
         <Route path="notifications" element={<MyNotifications />} />
-        {/* CLIENT_ROUTES */}
       </Route>
       <Route path="*" element={<Home />} />
     </Routes>
