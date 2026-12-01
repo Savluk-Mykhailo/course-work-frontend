@@ -13,6 +13,7 @@ import { ClientForm } from './ClientForm';
 import { SellMembership } from './SellMembership';
 
 type Tab = 'visits' | 'memberships' | 'bookings';
+const VISITS_PREVIEW = 20;
 
 export default function ClientDetail() {
   const id = Number(useParams().id);
@@ -22,6 +23,7 @@ export default function ClientDetail() {
   const [editing, setEditing] = useState(false);
   const [selling, setSelling] = useState(false);
   const [notice, setNotice] = useState('');
+  const [showAllVisits, setShowAllVisits] = useState(false);
 
   const client = useQuery({ queryKey: ['client', id], queryFn: () => clientsApi.get(id) });
   const memberships = useQuery({ queryKey: ['client', id, 'memberships'], queryFn: () => clientsApi.memberships(id) });
@@ -171,26 +173,37 @@ export default function ClientDetail() {
 
               {tab === 'visits' && (
                 <QueryState q={visits} empty="Відвідувань ще немає.">
-                  {(list) => (
-                    <table className="t">
-                      <thead>
-                        <tr>
-                          <th>Дата і час</th>
-                          <th className="n">Абонемент №</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {[...list]
-                          .sort((a, b) => b.checked_in_at.localeCompare(a.checked_in_at))
-                          .map((v) => (
-                            <tr key={v.id}>
-                              <td className="tnum">{fmtDateTime(v.checked_in_at)}</td>
-                              <td className="n">{v.membership_id}</td>
+                  {(list) => {
+                    const sorted = [...list].sort((a, b) => b.checked_in_at.localeCompare(a.checked_in_at));
+                    const shown = showAllVisits ? sorted : sorted.slice(0, VISITS_PREVIEW);
+                    return (
+                      <>
+                        <table className="t">
+                          <thead>
+                            <tr>
+                              <th>Дата і час</th>
+                              <th className="n">Абонемент №</th>
                             </tr>
-                          ))}
-                      </tbody>
-                    </table>
-                  )}
+                          </thead>
+                          <tbody>
+                            {shown.map((v) => (
+                              <tr key={v.id}>
+                                <td className="tnum">{fmtDateTime(v.checked_in_at)}</td>
+                                <td className="n">{v.membership_id}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                        {sorted.length > VISITS_PREVIEW && (
+                          <p style={{ marginTop: 16 }}>
+                            <button className="btn btn-sm" onClick={() => setShowAllVisits((s) => !s)}>
+                              {showAllVisits ? 'Згорнути' : `Показати всі (${sorted.length})`}
+                            </button>
+                          </p>
+                        )}
+                      </>
+                    );
+                  }}
                 </QueryState>
               )}
 
