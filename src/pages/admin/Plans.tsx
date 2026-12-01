@@ -39,7 +39,7 @@ export default function Plans() {
           const list = showInactive ? all : all.filter((p) => p.is_active);
           if (!list.length) return <div className="state">Активних планів немає.</div>;
           return (
-            <table className="t">
+            <div className="table-scroll"><table className="t">
               <thead>
                 <tr>
                   <th>Назва</th>
@@ -62,7 +62,7 @@ export default function Plans() {
                     <td className="n">{p.duration_days}</td>
                     <td className="n">{p.visits_limit ?? 'Без ліміту'}</td>
                     <td className="n">
-                      <span className="num num-s">{fmtMoney(p.price)}</span>
+                      <span className="num num-s" style={{ whiteSpace: 'nowrap' }}>{fmtMoney(p.price)}</span>
                     </td>
                     <td>
                       {p.is_active ? <span className="tag tag-solid">Активний</span> : <span className="tag tag-muted">Неактивний</span>}
@@ -84,7 +84,7 @@ export default function Plans() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           );
         }}
       </QueryState>

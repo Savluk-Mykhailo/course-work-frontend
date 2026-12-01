@@ -190,7 +190,7 @@ function SessionPanel({ session: s, onClose }: { session: Session; onClose: () =
         <ErrorBox error={attend.error} />
         <QueryState q={bookings} empty="Записів немає.">
           {(list) => (
-            <table className="t">
+            <div className="table-scroll"><table className="t">
               <tbody>
                 {list.map((b) => (
                   <tr key={b.id}>
@@ -211,7 +211,7 @@ function SessionPanel({ session: s, onClose }: { session: Session; onClose: () =
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </QueryState>
       </div>

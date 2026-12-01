@@ -28,7 +28,7 @@ export default function Halls() {
       <ErrorBox error={remove.error} />
       <QueryState q={q} empty="Залів ще немає.">
         {(list) => (
-          <table className="t">
+          <div className="table-scroll"><table className="t">
             <thead>
               <tr>
                 <th>Назва</th>
@@ -60,7 +60,7 @@ export default function Halls() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </QueryState>
       {editing && <HallForm hall={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}

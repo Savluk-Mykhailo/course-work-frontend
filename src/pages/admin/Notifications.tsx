@@ -47,7 +47,7 @@ export default function Notifications() {
       )}
       <QueryState q={q} empty="Сповіщень немає.">
         {(list) => (
-          <table className="t">
+          <div className="table-scroll"><table className="t">
             <thead>
               <tr>
                 <th>Дата</th>
@@ -72,13 +72,13 @@ export default function Notifications() {
                     </td>
                     <td>{n.message}</td>
                     <td>
-                      <Link to={`/admin/clients/${n.client_id}`}>Картка клієнта №{n.client_id}</Link>
+                      <Link to={`/admin/clients/${n.client_id}`}>{n.client_name}</Link>
                     </td>
                     <td>{n.is_read ? 'Так' : 'Ні'}</td>
                   </tr>
                 ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </QueryState>
     </>

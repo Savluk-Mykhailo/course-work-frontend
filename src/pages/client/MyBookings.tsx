@@ -50,7 +50,7 @@ export default function MyBookings() {
 
 function BookingTable({ list, onCancel, busy }: { list: Booking[]; onCancel?: (b: Booking) => void; busy?: boolean }) {
   return (
-    <table className="t">
+    <div className="table-scroll"><table className="t">
       <thead>
         <tr>
           <th>Дата</th>
@@ -88,6 +88,6 @@ function BookingTable({ list, onCancel, busy }: { list: Booking[]; onCancel?: (b
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   );
 }

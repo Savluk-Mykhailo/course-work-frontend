@@ -843,11 +843,56 @@ table.t td a:hover {
   .shell {
     grid-template-columns: 1fr;
   }
+  /* Compact top bar: club name + logout on one row, nav as a horizontal strip */
   .sidebar {
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
     height: auto;
+    overflow: visible;
     border-right: 0;
     border-bottom: 1px solid var(--rule-strong);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'head foot' 'nav nav';
+  }
+  .sidebar-head {
+    grid-area: head;
+    padding: var(--s3) var(--s4);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .sidebar-foot {
+    grid-area: foot;
+    margin: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--rule-strong);
+    padding: var(--s3) var(--s4);
+    justify-content: center;
+  }
+  .sidebar-foot > :not(button) {
+    display: none;
+  }
+  .nav {
+    grid-area: nav;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0;
+    scrollbar-width: none;
+  }
+  .nav a,
+  .nav a:first-child {
+    flex: none;
+    white-space: nowrap;
+    border-top: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+    padding: 10px var(--s3);
+  }
+  /* Wide tables scroll horizontally inside their own box instead of stretching the page */
+  .table-scroll table.t td,
+  .table-scroll table.t th {
+    min-width: 72px;
   }
   .main {
     padding: var(--s4);
@@ -878,4 +923,10 @@ table.t td a:hover {
     grid-template-columns: 1fr;
     gap: var(--s1);
   }
+}
+
+/* Horizontal scroll box for wide tables (matters on narrow screens) */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
 }

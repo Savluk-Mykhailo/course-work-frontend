@@ -44,7 +44,7 @@ export default function Dashboard() {
           <SectionHead title="Заняття сьогодні" aside={<Link to="/admin/schedule" className="small">Розклад</Link>} />
           <QueryState q={sessions} empty="Сьогодні занять немає.">
             {(list) => (
-              <table className="t">
+              <div className="table-scroll"><table className="t">
                 <thead>
                   <tr>
                     <th>Час</th>
@@ -74,7 +74,7 @@ export default function Dashboard() {
                       </tr>
                     ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </QueryState>
         </div>
@@ -88,7 +88,7 @@ export default function Dashboard() {
                 .sort((a, b) => (a.end_date ?? '').localeCompare(b.end_date ?? ''));
               if (!expiring.length) return <div className="state">Немає абонементів, що закінчуються.</div>;
               return (
-                <table className="t">
+                <div className="table-scroll"><table className="t">
                   <thead>
                     <tr>
                       <th>Клієнт</th>
@@ -117,7 +117,7 @@ export default function Dashboard() {
                       );
                     })}
                   </tbody>
-                </table>
+                </table></div>
               );
             }}
           </QueryState>

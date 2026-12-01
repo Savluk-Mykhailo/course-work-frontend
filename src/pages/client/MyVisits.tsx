@@ -29,7 +29,7 @@ export default function MyVisits() {
               </div>
             </div>
             <div className="span-8">
-              <table className="t">
+              <div className="table-scroll"><table className="t">
                 <thead>
                   <tr>
                     <th>Дата і час</th>
@@ -46,7 +46,7 @@ export default function MyVisits() {
                       </tr>
                     ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </div>
         )}

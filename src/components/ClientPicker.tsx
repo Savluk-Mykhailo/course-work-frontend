@@ -41,7 +41,7 @@ export function ClientPicker({ action, label = 'Пошук клієнта' }: { 
           <ErrorBox error={q.error} />
           {q.data && q.data.items.length === 0 && <div className="state">Нічого не знайдено.</div>}
           {q.data && q.data.items.length > 0 && (
-            <table className="t">
+            <div className="table-scroll"><table className="t">
               <tbody>
                 {q.data.items.map((c) => (
                   <tr key={c.id}>
@@ -62,7 +62,7 @@ export function ClientPicker({ action, label = 'Пошук клієнта' }: { 
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </>
       )}

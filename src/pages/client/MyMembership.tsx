@@ -42,7 +42,7 @@ export default function MyMembership() {
               upcoming.length === 0 ? (
                 <div className="state">Ви ще не записані на заняття.</div>
               ) : (
-                <table className="t">
+                <div className="table-scroll"><table className="t">
                   <tbody>
                     {upcoming.map((b) => (
                       <tr key={b.id}>
@@ -58,7 +58,7 @@ export default function MyMembership() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               )
             }
           </QueryState>
@@ -67,7 +67,7 @@ export default function MyMembership() {
           <SectionHead title="Історія абонементів" />
           <QueryState q={memberships} empty="Абонементів ще немає.">
             {(list) => (
-              <table className="t">
+              <div className="table-scroll"><table className="t">
                 <thead>
                   <tr>
                     <th>План</th>
@@ -88,7 +88,7 @@ export default function MyMembership() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </QueryState>
         </div>
@@ -98,7 +98,7 @@ export default function MyMembership() {
         <SectionHead title="Тарифні плани клубу" />
         <QueryState q={plans} empty="Тарифних планів немає.">
           {(list) => (
-            <table className="t">
+            <div className="table-scroll"><table className="t">
               <thead>
                 <tr>
                   <th>Назва</th>
@@ -122,7 +122,7 @@ export default function MyMembership() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </QueryState>
       </div>

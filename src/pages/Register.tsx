@@ -25,7 +25,8 @@ export default function Register() {
       if (!f[k].trim()) errs[k] = "Обов'язкове поле";
     }
     if (f.password && f.password.length < 6) errs.password = 'Щонайменше 6 символів';
-    if (f.password2 !== f.password) errs.password2 = 'Паролі не збігаються';
+    if (!f.password2) errs.password2 = "Обов'язкове поле";
+    else if (f.password2 !== f.password) errs.password2 = 'Паролі не збігаються';
     setErrors(errs);
     if (Object.keys(errs).length) return;
     setBusy(true);

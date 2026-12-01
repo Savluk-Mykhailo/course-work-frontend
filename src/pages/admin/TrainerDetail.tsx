@@ -79,7 +79,7 @@ export default function TrainerDetail() {
             <SectionHead title="Клієнти тренера" />
             <QueryState q={clients} empty="Клієнтів, записаних до цього тренера, ще немає.">
               {(list) => (
-                <table className="t">
+                <div className="table-scroll"><table className="t">
                   <thead>
                     <tr>
                       <th>ПІБ</th>
@@ -102,7 +102,7 @@ export default function TrainerDetail() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               )}
             </QueryState>
           </div>
@@ -167,7 +167,7 @@ function ScheduleEditor({ trainerId, initial }: { trainerId: number; initial: Wo
         })}
       </div>
 
-      <table className="t">
+      <div className="table-scroll"><table className="t">
         <thead>
           <tr>
             <th>День</th>
@@ -209,7 +209,7 @@ function ScheduleEditor({ trainerId, initial }: { trainerId: number; initial: Wo
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       {err && <div className="field-error" style={{ marginTop: 8 }}>{err}</div>}
       <ErrorBox error={save.error} />
       {saved && !save.error && <div className="ok-box">Графік збережено.</div>}

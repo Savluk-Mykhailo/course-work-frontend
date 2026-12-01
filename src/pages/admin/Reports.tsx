@@ -100,7 +100,7 @@ function ActivityReport() {
                 </div>
               </div>
               <div className="table-wrap">
-                <table className="t">
+                <div className="table-scroll"><table className="t">
                   <thead>
                     <tr>
                       <th>ПІБ</th>
@@ -131,7 +131,7 @@ function ActivityReport() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </>
           );
@@ -226,7 +226,7 @@ function RevenueReport() {
                   {r.by_plan.length === 0 ? (
                     <div className="state">Продажів за період немає.</div>
                   ) : (
-                    <table className="t">
+                    <div className="table-scroll"><table className="t">
                       <thead>
                         <tr>
                           <th>План</th>
@@ -247,7 +247,7 @@ function RevenueReport() {
                             </tr>
                           ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   )}
                 </div>
               </div>
@@ -263,7 +263,7 @@ function RevenueReport() {
                 {data.length === 0 ? (
                   <div className="state">Немає даних за період.</div>
                 ) : asTable ? (
-                  <table className="t" style={{ maxWidth: 480 }}>
+                  <div className="table-scroll"><table className="t" style={{ maxWidth: 480 }}>
                     <thead>
                       <tr>
                         <th>{r.period === 'year' ? 'Місяць' : 'День'}</th>
@@ -278,7 +278,7 @@ function RevenueReport() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 ) : (
                   <BarChart data={data} highlight={highlight} format={fmtMoney} />
                 )}

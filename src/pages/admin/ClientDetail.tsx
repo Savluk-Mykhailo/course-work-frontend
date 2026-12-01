@@ -178,7 +178,7 @@ export default function ClientDetail() {
                     const shown = showAllVisits ? sorted : sorted.slice(0, VISITS_PREVIEW);
                     return (
                       <>
-                        <table className="t">
+                        <div className="table-scroll"><table className="t">
                           <thead>
                             <tr>
                               <th>Дата і час</th>
@@ -193,7 +193,7 @@ export default function ClientDetail() {
                               </tr>
                             ))}
                           </tbody>
-                        </table>
+                        </table></div>
                         {sorted.length > VISITS_PREVIEW && (
                           <p style={{ marginTop: 16 }}>
                             <button className="btn btn-sm" onClick={() => setShowAllVisits((s) => !s)}>
@@ -210,7 +210,7 @@ export default function ClientDetail() {
               {tab === 'memberships' && (
                 <QueryState q={memberships} empty="Абонементів ще немає.">
                   {(list) => (
-                    <table className="t">
+                    <div className="table-scroll"><table className="t">
                       <thead>
                         <tr>
                           <th className="n">№</th>
@@ -237,7 +237,7 @@ export default function ClientDetail() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   )}
                 </QueryState>
               )}
@@ -245,7 +245,7 @@ export default function ClientDetail() {
               {tab === 'bookings' && (
                 <QueryState q={bookings} empty="Записів на заняття немає.">
                   {(list) => (
-                    <table className="t">
+                    <div className="table-scroll"><table className="t">
                       <thead>
                         <tr>
                           <th>Заняття</th>
@@ -275,7 +275,7 @@ export default function ClientDetail() {
                             </tr>
                           ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   )}
                 </QueryState>
               )}

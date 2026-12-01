@@ -25,7 +25,7 @@ export default function Trainers() {
       />
       <QueryState q={q} empty="Тренерів ще немає.">
         {(list) => (
-          <table className="t">
+          <div className="table-scroll"><table className="t">
             <thead>
               <tr>
                 <th>ПІБ</th>
@@ -61,7 +61,7 @@ export default function Trainers() {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         )}
       </QueryState>
       {creating && <TrainerForm onClose={() => setCreating(false)} onSaved={(t) => navigate(`/admin/trainers/${t.id}`)} />}

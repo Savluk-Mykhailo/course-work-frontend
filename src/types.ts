@@ -175,6 +175,7 @@ export type NotificationKind = 'membership_expiring' | 'membership_expired' | 'i
 export interface Notification {
   id: number;
   client_id: number;
+  client_name: string;
   kind: NotificationKind;
   message: string;
   created_at: string;

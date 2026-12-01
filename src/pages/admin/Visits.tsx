@@ -73,7 +73,7 @@ export default function Visits() {
           </div>
           <QueryState q={visits} empty={`Немає відвідувань за ${fmtDate(from)} — ${fmtDate(to)}.`}>
             {(list) => (
-              <table className="t">
+              <div className="table-scroll"><table className="t">
                 <thead>
                   <tr>
                     <th>Дата і час</th>
@@ -94,7 +94,7 @@ export default function Visits() {
                       </tr>
                     ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </QueryState>
         </div>

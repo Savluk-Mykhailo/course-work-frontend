@@ -66,7 +66,7 @@ export default function Clients() {
         {(d) => (
           <>
             <div className="table-wrap">
-              <table className="t">
+              <div className="table-scroll"><table className="t">
                 <thead>
                   <tr>
                     <th>ПІБ</th>
@@ -98,7 +98,7 @@ export default function Clients() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
             {pages > 1 && (
               <div className="pager">
